@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#EEF2F5" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cordée" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Cordée</title>
+    <script type="module" crossorigin src="./assets/index-CMu9tf8k.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dr-Djkn8.css">
+  </head>
+  <body>
+    <div id="carte" aria-label="Carte des pistes du forfait La Plagne"></div>
+
+    <div class="carte-chargement" role="status">
+      <span class="spinner"></span>
+      <span>Chargement du plan des pistes…</span>
+    </div>
+
+    <header class="haut">
+      <div id="reseau" class="reseau" role="status" aria-live="polite"></div>
+      <div class="haut-actions">
+        <button type="button" class="pilule" id="btn-plan" data-icone="plan">Plan officiel</button>
+        <button type="button" class="rond" id="btn-reglages" data-icone="settings" aria-label="Réglages"></button>
+      </div>
+    </header>
+
+    <div class="outils">
+      <button type="button" class="rond" id="btn-groupe" data-icone="group" aria-label="Voir tout le groupe"></button>
+      <button type="button" class="rond" id="btn-moi" data-icone="locate" aria-label="Me centrer sur la carte"></button>
+    </div>
+    <p class="credits-carte">© OpenStreetMap</p>
+
+    <section id="panneau" class="panneau" aria-label="Ton groupe">
+      <button type="button" class="poignee" id="poignee" aria-expanded="true" aria-controls="amis">
+        <span class="poignee-trait"></span>
+        <span class="poignee-resume" id="poignee-resume"></span>
+      </button>
+      <ul id="amis" class="amis"></ul>
+      <div id="partage" class="partage"></div>
+    </section>
+
+    <!-- Premier lancement -->
+    <section id="accueil" class="accueil" hidden>
+      <div class="accueil-visuel">
+        <img src="data/relief.jpg" alt="" />
+        <p class="marque">Cordée</p>
+      </div>
+      <div class="accueil-corps">
+        <div class="etape" data-etape="profil">
+          <h1>Retrouve ta bande sur les pistes de La Plagne</h1>
+          <p class="intro">Chacun voit les autres en direct sur le plan des pistes, même téléphone en poche.</p>
+          <label class="champ">
+            <span>Ton prénom</span>
+            <input id="a-nom" type="text" autocomplete="given-name" maxlength="16" enterkeyhint="done" />
+          </label>
+          <fieldset class="champ">
+            <legend>Ta couleur sur la carte</legend>
+            <div class="couleurs" id="a-couleurs" role="radiogroup" aria-label="Couleur"></div>
+          </fieldset>
+          <p class="erreur" id="a-erreur" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primaire" id="a-creer">Créer un groupe</button>
+            <button type="button" class="btn btn-secondaire" id="a-rejoindre">J'ai un code de groupe</button>
+          </div>
+        </div>
+
+        <div class="etape" data-etape="code" hidden>
+          <h1>Rejoindre le groupe</h1>
+          <p class="intro">Saisis le code de 12 caractères envoyé par ton pote.</p>
+          <label class="champ">
+            <span>Code du groupe</span>
+            <input id="a-code" class="saisie-code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" enterkeyhint="go" />
+          </label>
+          <p class="erreur" id="a-code-erreur" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primaire" id="a-valider">Rejoindre</button>
+            <button type="button" class="btn btn-texte" id="a-retour">Retour</button>
+          </div>
+        </div>
+
+        <div class="etape" data-etape="pret" hidden>
+          <h1>Ton groupe est prêt</h1>
+          <p class="intro">Envoie ce code à tes potes. Ils ouvrent Cordée, touchent « J'ai un code de groupe » et le saisissent.</p>
+          <p class="code" id="a-code-cree"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primaire" id="a-envoyer" data-icone="send">Envoyer le code</button>
+            <button type="button" class="btn btn-secondaire" id="a-carte">Ouvrir la carte</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reglages -->
+    <section id="reglages" class="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="reglages-titre">
+      <div class="feuille-voile" data-fermer></div>
+      <div class="feuille-corps">
+        <header class="feuille-entete">
+          <h2 id="reglages-titre">Réglages</h2>
+          <button type="button" class="rond rond-plat" data-fermer data-icone="close" aria-label="Fermer les réglages"></button>
+        </header>
+        <section class="bloc">
+          <h3>Toi</h3>
+          <label class="champ">
+            <span>Prénom</span>
+            <input id="r-nom" type="text" maxlength="16" enterkeyhint="done" />
+          </label>
+          <div class="couleurs" id="r-couleurs" role="radiogroup" aria-label="Couleur"></div>
+        </section>
+        <section class="bloc">
+          <h3>Code du groupe</h3>
+          <p class="code code-moyen" id="r-code"></p>
+          <div class="rangee">
+            <button type="button" class="btn btn-secondaire" id="r-envoyer" data-icone="send">Envoyer</button>
+            <button type="button" class="btn btn-secondaire" id="r-copier" data-icone="copy">Copier</button>
+          </div>
+        </section>
+        <section class="bloc">
+          <h3>Fréquence d'envoi de ta position</h3>
+          <div class="segment" id="r-frequence" role="radiogroup" aria-label="Fréquence d'envoi"></div>
+          <p class="aide">Plus souvent, c'est plus précis pour tes potes et un peu plus de batterie.</p>
+        </section>
+        <section class="bloc">
+          <h3 id="r-fond-titre">Ta position se fige écran éteint ?</h3>
+          <p class="aide" id="r-fond-aide">Certains téléphones coupent les applis en arrière-plan. Dans les réglages de Cordée, mets la batterie sur « Sans restriction » et la localisation sur « Toujours autoriser ».</p>
+          <button type="button" class="btn btn-secondaire" id="r-appli">Ouvrir les réglages de Cordée</button>
+        </section>
+        <section class="bloc">
+          <button type="button" class="btn btn-danger" id="r-quitter">Quitter le groupe</button>
+        </section>
+        <p class="credits">Carte : © contributeurs OpenStreetMap (ODbL). Relief : AWS Terrain Tiles. Plan officiel : © La Plagne. Positions chiffrées de bout en bout avec le code du groupe.</p>
+      </div>
+    </section>
+
+    <!-- Plan officiel -->
+    <section id="plan" class="plan" hidden aria-label="Plan officiel des pistes">
+      <div class="plan-scene">
+        <img data-src="data/plan-officiel.jpg" alt="Plan officiel des pistes de La Plagne" draggable="false" />
+      </div>
+      <div class="plan-barre">
+        <h2>Plan officiel</h2>
+        <button type="button" class="rond" id="plan-fermer" data-icone="close" aria-label="Fermer le plan"></button>
+      </div>
+      <div class="plan-chargement" role="status"><span class="spinner spinner-clair"></span>Chargement du plan…</div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>
